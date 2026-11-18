@@ -1,0 +1,9 @@
+{
+  "_comment": "Main experiment used in the final report: 300 stratified test issues x 4 strategies x 3 trials = 3,600 requests. Resumable.",
+  "run_name": "full",
+  "subject_set": "eval_subset",
+  "strategies": ["zero_shot", "fixed_3shot", "retrieved_balanced", "retrieved_topk"],
+  "trial_seeds": [101, 102, 103],
+  "workers": 1,
+  "fresh": false
+}

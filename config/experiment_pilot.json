@@ -1,0 +1,9 @@
+{
+  "_comment": "Training-only pilot (30 training issues x 4 strategies x 1 trial = 120 requests). Run before freezing prompts. Never uses test issues.",
+  "run_name": "pilot",
+  "subject_set": "pilot",
+  "strategies": ["zero_shot", "fixed_3shot", "retrieved_balanced", "retrieved_topk"],
+  "trial_seeds": [101],
+  "workers": 1,
+  "fresh": false
+}

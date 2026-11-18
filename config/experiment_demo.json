@@ -1,0 +1,9 @@
+{
+  "_comment": "Small demonstration run used by run_experiment_demo.bat and run_all.bat: 5 test issues x 4 strategies x 1 trial = 20 requests.",
+  "run_name": "demo",
+  "subject_set": "demo",
+  "strategies": ["zero_shot", "fixed_3shot", "retrieved_balanced", "retrieved_topk"],
+  "trial_seeds": [101],
+  "workers": 1,
+  "fresh": true
+}

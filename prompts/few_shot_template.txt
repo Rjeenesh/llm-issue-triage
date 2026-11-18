@@ -1,0 +1,21 @@
+# Strategies B, C and D: three demonstrations as earlier chat turns, then the target.
+# The demonstrations are the only place where any label appears in the request.
+#
+#   fixed_3shot        (B) one frozen example per class from the target's repository
+#                          (experiments/fixed_examples.json), order bug, feature, question
+#   retrieved_balanced (C) the most similar training issue of EACH class from the target's
+#                          repository (TF-IDF cosine), order bug, feature, question
+#   retrieved_topk     (D) the 3 most similar training issues of ANY class from the target's
+#                          repository, least similar first, most similar last
+#
+# Example bodies are shortened to at most 2,048 characters (title + body), keeping the start
+# and end of the body. The target is preprocessed exactly as in zero_shot.
+
+SYSTEM: <contents of prompts/system_prompt.txt>
+USER: {"title": "{EXAMPLE_1_TITLE}", "body": "{EXAMPLE_1_BODY}"}
+ASSISTANT: {"label": "{EXAMPLE_1_LABEL}"}
+USER: {"title": "{EXAMPLE_2_TITLE}", "body": "{EXAMPLE_2_BODY}"}
+ASSISTANT: {"label": "{EXAMPLE_2_LABEL}"}
+USER: {"title": "{EXAMPLE_3_TITLE}", "body": "{EXAMPLE_3_BODY}"}
+ASSISTANT: {"label": "{EXAMPLE_3_LABEL}"}
+USER: {"title": "{TARGET_TITLE}", "body": "{TARGET_BODY}"}

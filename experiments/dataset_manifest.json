@@ -1,0 +1,147 @@
+{
+  "dataset": "NLBSE'24 Issue Report Classification",
+  "revision": "2927bc67eb42db8affd16eaf3e5a6d74f3063961",
+  "files": {
+    "train": {
+      "path": "data/raw/issues_train.csv",
+      "sha256": "18dc42a30aa33dccadb723ad3baeb164d38bff521496f985ca2791c26b8939f5"
+    },
+    "test": {
+      "path": "data/raw/issues_test.csv",
+      "sha256": "4f7d8619d4e5adbea126e548fd8c214449288f3a93bb3bc130c54cd307af7e85"
+    }
+  },
+  "shared_text_groups": 3,
+  "train": {
+    "rows": 1500,
+    "per_repo_label": {
+      "bitcoin/bitcoin": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      },
+      "facebook/react": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      },
+      "microsoft/vscode": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      },
+      "opencv/opencv": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      },
+      "tensorflow/tensorflow": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      }
+    },
+    "empty_body_rows": [],
+    "extra_duplicate_rows": 1,
+    "duplicate_rows": [
+      901,
+      902
+    ],
+    "rows_shared_with_other_split": [
+      560,
+      901,
+      902,
+      1115
+    ],
+    "max_body_chars": 202298,
+    "created_at_range": [
+      "2016-03-14 22:23:07",
+      "2023-09-29 12:54:33"
+    ]
+  },
+  "test": {
+    "rows": 1500,
+    "per_repo_label": {
+      "bitcoin/bitcoin": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      },
+      "facebook/react": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      },
+      "microsoft/vscode": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      },
+      "opencv/opencv": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      },
+      "tensorflow/tensorflow": {
+        "bug": 100,
+        "feature": 100,
+        "question": 100
+      }
+    },
+    "empty_body_rows": [
+      293,
+      1096
+    ],
+    "extra_duplicate_rows": 1,
+    "duplicate_rows": [
+      916,
+      965
+    ],
+    "rows_shared_with_other_split": [
+      559,
+      901,
+      964
+    ],
+    "max_body_chars": 61544,
+    "created_at_range": [
+      "2016-03-12 18:55:40",
+      "2023-09-29 07:30:00"
+    ]
+  },
+  "selections": {
+    "example_pool_rows": 1496,
+    "fixed_examples": [
+      "train-1108",
+      "train-0977",
+      "train-1068",
+      "train-0043",
+      "train-0140",
+      "train-0288",
+      "train-0609",
+      "train-0770",
+      "train-0821",
+      "train-1208",
+      "train-1452",
+      "train-1393",
+      "train-0579",
+      "train-0478",
+      "train-0375"
+    ],
+    "pilot": {
+      "n": 30,
+      "seed": 43
+    },
+    "eval_subset": {
+      "n": 300,
+      "per_cell": 20,
+      "seed": 7
+    },
+    "demo": [
+      "test-1101",
+      "test-0105",
+      "test-0805",
+      "test-1201",
+      "test-0408"
+    ]
+  }
+}

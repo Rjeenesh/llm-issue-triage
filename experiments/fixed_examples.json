@@ -1,0 +1,107 @@
+[
+  {
+    "issue_id": "train-1108",
+    "repo": "bitcoin/bitcoin",
+    "label": "bug",
+    "title": "Use of a wallet shouldn't be blocked in prune mode (\"wallet loading failed... beyond pruned data\")",
+    "body": "It is impossible to load and use a wallet neither in Bitcoin-qt GUI nor console/RPC commands. The wallet is only about 2 weeks old and typical settings are used (data pruned to 2 GB).\n\n**Expected behavior**\n\n- A wallet is loaded (either manually or automatically on startup) and addresses are shown in Bitcoin-qt, \n- successful execution of wallet RPC commands, e.g. getwalletinfo, dumpwallet, walletpassphrasechange etc. \n\n(not different from the way it had worked and looked the previous time a user started Bitcoin Core).\n\n**Actual behavior**\n\n![wallet loading failed  Prune](https://user-images.githubusercontent.com/111286121/222418406-67836dd2-f28b-4611-baeb-055ae21d9834.png)\n\n> Wallet loading failed. Prune: last wallet synchronisation goes beyond pruned data. You need to -reindex (download the whole blockchain again in case of pruned node)\n\nAlso, RPC commands fail, for example: loadwallet, getwalletinfo, dumpwallet (except for listwallets).\n\n**To reproduce**\n\n1. Start Bitcoin-qt\n2. Select File->Open Wallet->[Wallet name]\n\nReproducible every time in prune mode. The wallet was created at the time for which data were pruned. The wallet was created in bitcoin-qt.\n\n**System information**\n\nOfficial binary Bitcoin Core 24.0.1, Windows 11."
+  },
+  {
+    "issue_id": "train-0977",
+    "repo": "bitcoin/bitcoin",
+    "label": "feature",
+    "title": "Please split the `-msghand` thread into multiple threads.",
+    "body": "It seems when using good storage that this thread act as bottleneck in a way that other threads are waiting completion from it a the cpu level when performing initial full node synchronisation.\n\nAs a result, Bitcoin is mostly single threaded in that case (the `-msghand` thread take 100% of a single core leaving other cores idle even on a core duo cpu).\n\nThis what currently prevents syncing a full node with `-txindex` in less than 1 hour."
+  },
+  {
+    "issue_id": "train-1068",
+    "repo": "bitcoin/bitcoin",
+    "label": "question",
+    "title": "Q: cs_main protection for referencing m_blockman/g_chainman?",
+    "body": "While making my [de-globalize ChainstateManager](https://github.com/bitcoin/bitcoin/pull/20158) changes, I noticed something that I wasn't sure what to make of: both the global instance of `ChainstateManager` `g_chainman` and the `BlockManager` member of `g_chainman` are protected by `::cs_main`.\n\nThis means that changes like the following where I'm simply passing a `BlockManager` to a function have to add an awkward `WITH_LOCK` in order to appease thread safety analysis.\n\nExamples:\n1. [`d227dfe` (#20158)](https://github.com/bitcoin/bitcoin/pull/20158/commits/d227dfedfdfc5f8df05f13ee31a475a5a716c151#diff-ccc24453c13307f815879738d3bf00eec351417537fbf10dde1468180cacd2f1)\n2. [`f8e91ed` (#20158)](https://github.com/bitcoin/bitcoin/pull/20158/commits/f8e91ed44a8f4deb9440e0c4d2829733399bcda2#diff-1ef3b6a1936b50f3d5ec4a1786d9e2d63d1a3e1815b103e67f20601995f355b4)\n\nHowever, I'm not entirely sure if these `::cs_main` protections should be required for referencing these objects themselves, especially since `ChainstateManager` and `BlockManagers`'s member variables/functions are already well annotated w/re locks.\n\nAny insights would be useful :-)"
+  },
+  {
+    "issue_id": "train-0043",
+    "repo": "facebook/react",
+    "label": "bug",
+    "title": "[DevTools Bug] Cannot remove node \"20025\" because no matching node was found in the Store.",
+    "body": "### Website or app\n\nhttps://dev.threemad.com\n\n### Repro steps\n\nOn inspecting comment modal\n\n### How often does this bug happen?\n\nEvery time\n\n### DevTools package (automated)\n\nreact-devtools-extensions\n\n### DevTools version (automated)\n\n4.25.0-336ac8ceb\n\n### Error message (automated)\n\nCannot remove node \"20025\" because no matching node was found in the Store.\n\n### Error call stack (automated)\n\n```text\nat chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:26725:43\n    at bridge_Bridge.emit (chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:24626:22)\n    at chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:24795:14\n    at listener (chrome-extension://fmkadmapgofadopljbjfkapdkoienihi/build/main.js:54959:39)\n```\n\n\n### Error component stack (automated)\n\n```text\ncomment\n```\n\n\n### GitHub query string (automated)\n\n```text\nhttps://api.github.com/search/issues?q=Cannot remove node  because no matching node was found in the Store. in:title is:issue is:open is:public label:\"Component: Developer Tools\" repo:facebook/react\n```"
+  },
+  {
+    "issue_id": "train-0140",
+    "repo": "facebook/react",
+    "label": "feature",
+    "title": "Ability to use return value of React.Children.map with React.Children.only",
+    "body": "As stated in the docs and shown in #4410, the return value of `React.Children.map` is incompatible with the `React.Children.only` function, and will return with the error message:\n> Invariant Violation: Invariant Violation: React.Children.only expected to receive a single React element child.\n\nif used. \n\nThis incompatibility causes some fairly annoying restrictions, however. From what I understand, this means that you can't edit the properties of a component's children at runtime if they contain any component that requires a single child. (eg. you can't dynamically set the disabled prop of a child `TouchableNativeFeedback` component in the parent).\n\nI believe this is due to the type differences between the `this.props.children` parameter and the `React.Children.map` return value, the former being a valid element and the latter not (see #4424 and https://github.com/reactjs/reactjs.org/issues/87). \n\nI'd like to make a request to have the return type of `React.Children.map` be the same as the type of `this.props.children`, which will fix these quirks and be much more intuitive. A separate static function that converts the return type of `React.Children.map` to the same type as `this.props.children` would also solve the issue. It feels like some sort of fix is in order, since it's a broad and strange restriction on the components you can use."
+  },
+  {
+    "issue_id": "train-0288",
+    "repo": "facebook/react",
+    "label": "question",
+    "title": "Use and set a component's state within setInterval function",
+    "body": "This is a question, so I apologize if this isn't the best place to ask.\nI'm trying to work with a component's internal state within a setInterval function and I know there are some asynchronous problems I need to be aware of. I also know that I can pass setState a function which would help me protect against async problems... but I can't because I need to use the changed state within the setInterval function? Is what I'm doing safe or should I be working a different way around this problem.\n\nI've seen the following that nearly answers my question and am having trouble visualizing / adapting this (or maybe the behavior I have is fine?):\n[Stackoverflow Answer](https://stackoverflow.com/questions/43428456/do-i-need-to-use-setstatefunction-overload-in-this-case?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa)\n```\nsectionTimerHandler = () => {\n    const elapsedSectionTimeMs = this.state.elapsedSectionTimeMs + 1000;\n    // Do some stuff with elapsedSectionTimeMs\n    this.setState({elapsedSectionTimeMs});\n}\n\nrestartSectionTimer = () => {\n    if (this.sectionTimeIntervalId !== 0) {\n        window.clearInterval(this.sectionTimeIntervalId);\n    }\n    this.sectionTimeIntervalId = window.setInterval(this.sectionTimerHandler, 1000);\n    this.setState({ elapsedSectionTimeMs: 0 });\n}\n```\n\nor would something like the following be better/safer even though I'm using `this.state.elapsedSectionTimeMs + 1000` earlier in the function?\n\n```\n this.setState((prevState: AssessmentState) => {\n      return {\n          elapsedSectionTimeMs: prevState.elapsedSectionTimeMs + 1000\n      };\n});\n```"
+  },
+  {
+    "issue_id": "train-0609",
+    "repo": "microsoft/vscode",
+    "label": "bug",
+    "title": "Comments accessibility help nits",
+    "body": "Testing #194012\n\nThe following commands are inconsistently treated in the accessibility help menu:\n\n1. Run the command: Go to Previous Commenting Range, which is currently not triggerable via keybinding. <-- should just be listed as Go to Previous Commenting Range, aligning with Go to Next Commenting Range. Also, should be 'triggerable via a keybinding'\n2. Run the command: Focus Sticky Scroll to focus the currently nested scopes. It is currently not triggerable by a keybinding. <--should just be listed as Focus Sticky Scroll\n\n![Image](https://github.com/microsoft/vscode/assets/30305945/1d08f79e-144d-4ac9-9697-01f1b144aa4a)"
+  },
+  {
+    "issue_id": "train-0770",
+    "repo": "microsoft/vscode",
+    "label": "feature",
+    "title": "CTRL+P on selected text must fill search input \"Search file by name...\", such as happens in CTRL+F",
+    "body": "<!-- ⚠️⚠️ Do Not Delete This! feature_request_template ⚠️⚠️ -->\n<!-- Please read our Rules of Conduct: https://opensource.microsoft.com/codeofconduct/ -->\n<!-- Please search existing issues to avoid creating duplicates. -->\n\nI'm working on a legacy huge project that has many files references inside other files, and It's not able to be clickable to navigate in because It's using a different aproach to import files, so to navigate inside the referenced file, I have to copy the file name and then press CTRL+P to open Search Input, then I paste the copied file name. It's good for small changes, but when I'm doing big changes It's can be a few exhausting.\n\nThe suggested behavior is like happens with CTRL+F:\nSelect the file name (any text), then press CTRL+P and the search input must be fullfilled with the selected text with the search's results already selected the first match, to hit enter and navigate into the selected file....\n\n<!-- Describe the feature you'd like. -->"
+  },
+  {
+    "issue_id": "train-0821",
+    "repo": "microsoft/vscode",
+    "label": "question",
+    "title": "modules",
+    "body": "Type: <b>Feature Request</b>\n\ni installed the external module pandas using pip install pandas command in terminal. In problems its showing import \"pandas\" could not be resolved Pylance\n\nVS Code version: Code 1.81.1 (6c3e3dba23e8fadc360aed75ce363ba185c49794, 2023-08-09T22:22:42.175Z)\nOS version: Windows_NT x64 10.0.19045\nModes:\n\n\n<!-- generated by issue reporter -->"
+  },
+  {
+    "issue_id": "train-1208",
+    "repo": "opencv/opencv",
+    "label": "bug",
+    "title": "SIGILL in `merge`",
+    "body": "### System Information\n\nOpenCV version: 4.5.4\nOperating System / Platform: Ubuntu 22.04.3 LTS\nCompiler & compiler version: g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0\n\nI also reproduced error on CV 4.6.0 on windows but the minimal example has been tested on Ubuntu with CV4.5.4.\n\n### Detailed description\n\nUsing `cv::merge` with NULL matrix is causing SIGILL.\nI'm fully expecting a crash or any error but not a SIGILL as this leads to not executing the final stacktrace in our application.\n\n### Steps to reproduce\n\nmain.cpp:\n```c++\n#include <iostream>\n#include <opencv2/opencv.hpp>\n\nint main(int argc, char *argv[])\n{   \n    cv::Mat planes[4];\n    cv::Mat mm;\n    std::cout<< \"hello there before\"<<std::endl;\n    cv::merge(planes,3,mm);\n    std::cout<< \"hello there after\"<<std::endl;\n\n    return 0;\n}\n```\ncompile with:\n```\ng++ -o your_program_name main.cpp `pkg-config opencv4 --cflags --libs`\n``` \n\n### Issue submission checklist\n\n- [X] I report the issue, it's not a question\n- [X] I checked the problem with documentation, FAQ, open issues, forum.opencv.org, Stack Overflow, etc and have not found any solution\n- [ ] I updated to the latest OpenCV version and the issue is still there\n- [X] There is reproducer code and related data files (videos, images, onnx, etc)"
+  },
+  {
+    "issue_id": "train-1452",
+    "repo": "opencv/opencv",
+    "label": "feature",
+    "title": "stitching_detailed.py: It can not be spliced well , Request help",
+    "body": "### Descripe the feature and motivation\n\nstitching_detailed.py: It can not be spliced well , Request help\n\n```\nDirection transverse\n\n1.jpg\n4500 * 16000\n\n2.jpg\n4500 * 16000\n\n3.jpg\n4500 * 16000\n```\n\nI need to splice, but I can't complete the requirements very well. I need help\nPictures can be sent to email\n\n\n### Additional context\n\n_No response_"
+  },
+  {
+    "issue_id": "train-1393",
+    "repo": "opencv/opencv",
+    "label": "question",
+    "title": "Warning: libmediandk.so, needed by ../../lib/arm64-v8a/libopencv_videoio.so, not found (try using -rpath or -rpath-link)",
+    "body": "Hi I was trying to cross compile opencv for android. My NDK version is 19 and API Level is 28. The make is crashing stating warning: libmediandk.so, was not found. Any guidance on rectifying the issue will be useful.\n![image](https://user-images.githubusercontent.com/30999857/152175139-b8b51355-c72a-4330-ad6d-b7f1bea008ca.png)\n\nI used the instructions here for the same: https://www.sisik.eu/blog/android/ndk/opencv-without-java \n\nThe cmake command I used is: `cmake .. -DCMAKE_TOOLCHAIN_FILE=/home/ubuntu/android/android-ndk-r19c/build/cmake/android.toolchain.cmake -DANDROID_NDK=/home/ubuntu/android/android-ndk-r19c -DANDROID_NATIVE_API_LEVEL=android-28 -DBUILD_JAVA=OFF -DBUILD_ANDROID_EXAMPLES=OFF -DBUILD_ANDROID_PROJECTS=OFF -DANDROID_STL=c++_shared -DBUILD_SHARED_LIBS=ON -DCMAKE_INSTALL_PREFIX:PATH=/home/ubuntu/opencv/android_build/out -DANDROID_ABI=arm64-v8a -DCMAKE_CXX_FLAGS=\"-llog\"\n`"
+  },
+  {
+    "issue_id": "train-0579",
+    "repo": "tensorflow/tensorflow",
+    "label": "bug",
+    "title": "tf.image.adjust_gamma outputs incorrect error message for string input",
+    "body": "### Issue type\n\nBug\n\n### Have you reproduced the bug with TensorFlow Nightly?\n\nYes\n\n### Source\n\nsource\n\n### TensorFlow version\n\n2.12.0\n\n### Custom code\n\nYes\n\n### OS platform and distribution\n\n_No response_\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n_No response_\n\n### Bazel version\n\n_No response_\n\n### GCC/compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current behavior?\n\nWhen giving tf.image.adjust_gamma a string inputs, it outputs misleading error messages:\n```\nValueError: Failed to convert a NumPy array to a Tensor (Unsupported object type float).\n```\n\n### Standalone code to reproduce the issue\n\n```shell\nimport tensorflow as tf\nt = tf.constant([], dtype=tf.string)\ni = tf.image.adjust_gamma(t, gamma=0.1)\n```\n```\n\n\n### Relevant log output\n\n_No response_"
+  },
+  {
+    "issue_id": "train-0478",
+    "repo": "tensorflow/tensorflow",
+    "label": "feature",
+    "title": "List of TF ops that tf.vectorized_map supports",
+    "body": "Where can I get this information? \n\nWhich tf operation is a vectorized operation? and which one is not?"
+  },
+  {
+    "issue_id": "train-0375",
+    "repo": "tensorflow/tensorflow",
+    "label": "question",
+    "title": "How to design tf.keras callback to save model predictions for each batch and each epoch",
+    "body": "<details><summary>Click to expand!</summary> \n \n ### Issue Type\n\nBug\n\n### Have you reproduced the bug with TF nightly?\n\nNo\n\n### Source\n\nsource\n\n### Tensorflow Version\n\n2.11\n\n### Custom Code\n\nYes\n\n### OS Platform and Distribution\n\nUbuntu 22.04\n\n### Mobile device\n\n_No response_\n\n### Python version\n\n3.7\n\n### Bazel version\n\n_No response_\n\n### GCC/Compiler version\n\n_No response_\n\n### CUDA/cuDNN version\n\n_No response_\n\n### GPU model and memory\n\n_No response_\n\n### Current Behaviour?\n\n```shell\nI want to create a tf.keras callback to save model predictions for each batch and each epoch during the training using the training data sets to a numpy array\n\ni have tried the following callback, however it gives error like\n\nAttributeError: 'PredictionCallback' object has no attribute 'X_train'\n```\n\n\n### Standalone code to reproduce the issue\n\n```shell\nclass PredictionCallback(tf.keras.callbacks.Callback):    \n\n  def on_epoch_end(self, epoch, logs={}):\n\n    y_pred = self.model.predict(self.X_train)\n\n    print('prediction: {} at epoch: {}'.format(y_pred, epoch))\n\n    pd.DataFrame(y_pred).assign(epoch=epoch).to_csv('{}_{}.csv'.format(filename, epoch))\n\n    cnn_model.fit(X_train, y_train,validation_data=[X_valid,y_valid],epochs=epochs,batch_size=batch_size,\n               callbacks=[model_checkpoint,reduce_lr,csv_logger, early_stopping,PredictionCallback()],\n               verbose=1)\n```\n\n\n### Relevant log output\n\n```shell\nAttributeError: 'PredictionCallback' object has no attribute 'X_train'\n\n\ni also tried tensorflow - Create keras callback to save model predictions and targets for each batch during training - Stack Overflow but not get success yet.Hope experts will help me.Thanks.\n```\n</details>"
+  }
+]

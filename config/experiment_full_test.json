@@ -1,0 +1,9 @@
+{
+  "_comment": "Optional extension: all 1,500 test issues, 1 trial, zero-shot and the retrieval strategy (3,000 requests). Comparable with the full-test baselines and the published SetFit result.",
+  "run_name": "full_test",
+  "subject_set": "test_all",
+  "strategies": ["zero_shot", "retrieved_balanced"],
+  "trial_seeds": [101],
+  "workers": 1,
+  "fresh": false
+}

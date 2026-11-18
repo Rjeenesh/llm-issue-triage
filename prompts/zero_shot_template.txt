@@ -1,0 +1,6 @@
+# Strategy A: zero_shot
+# One chat request. Placeholders are filled by src/triage/prompts.py.
+# {TARGET_*} values are the preprocessed target issue, JSON-escaped (see user_message_template.txt).
+
+SYSTEM: <contents of prompts/system_prompt.txt>
+USER: {"title": "{TARGET_TITLE}", "body": "{TARGET_BODY}"}

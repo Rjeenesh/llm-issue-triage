@@ -1,0 +1,10 @@
+# Python 3.12 or newer (tested with 3.13). All packages have Windows wheels.
+openai==3.55.1
+pandas==3.1.1
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+jsonschema==4.26.0
+python-dotenv==1.2.4
+pytest==9.2.0

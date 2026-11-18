@@ -1,0 +1,6 @@
+{
+  "type": "object",
+  "properties": {"label": {"type": "string", "enum": ["bug", "feature", "question"]}},
+  "required": ["label"],
+  "additionalProperties": false
+}

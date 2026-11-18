@@ -1,0 +1,32 @@
+{
+  "tfidf_lr_pooled": {
+    "C": 100.0,
+    "cv_macro_f1": 0.7664,
+    "train_n": 1496
+  },
+  "tfidf_lr_per_repo/bitcoin/bitcoin": {
+    "C": 10.0,
+    "cv_macro_f1": 0.6992,
+    "train_n": 297
+  },
+  "tfidf_lr_per_repo/facebook/react": {
+    "C": 10.0,
+    "cv_macro_f1": 0.8193,
+    "train_n": 300
+  },
+  "tfidf_lr_per_repo/microsoft/vscode": {
+    "C": 10.0,
+    "cv_macro_f1": 0.7199,
+    "train_n": 300
+  },
+  "tfidf_lr_per_repo/opencv/opencv": {
+    "C": 100.0,
+    "cv_macro_f1": 0.7629,
+    "train_n": 300
+  },
+  "tfidf_lr_per_repo/tensorflow/tensorflow": {
+    "C": 1000.0,
+    "cv_macro_f1": 0.7966,
+    "train_n": 299
+  }
+}

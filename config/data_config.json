@@ -1,0 +1,38 @@
+{
+  "_comment": "Dataset source, integrity checks, preprocessing limits and selection seeds. Changing any value changes the experiment.",
+  "dataset": "NLBSE'24 Issue Report Classification",
+  "revision": "2927bc67eb42db8affd16eaf3e5a6d74f3063961",
+  "files": {
+    "train": {
+      "url": "https://raw.githubusercontent.com/nlbse2024/issue-report-classification/2927bc67eb42db8affd16eaf3e5a6d74f3063961/data/issues_train.csv",
+      "path": "data/raw/issues_train.csv",
+      "sha256": "18dc42a30aa33dccadb723ad3baeb164d38bff521496f985ca2791c26b8939f5"
+    },
+    "test": {
+      "url": "https://raw.githubusercontent.com/nlbse2024/issue-report-classification/2927bc67eb42db8affd16eaf3e5a6d74f3063961/data/issues_test.csv",
+      "path": "data/raw/issues_test.csv",
+      "sha256": "4f7d8619d4e5adbea126e548fd8c214449288f3a93bb3bc130c54cd307af7e85"
+    }
+  },
+  "labels": ["bug", "feature", "question"],
+  "limits": {
+    "_comment": "Character limits replace the token limits planned in D2 (about 4 characters per token).",
+    "target_title_max_chars": 512,
+    "target_body_head_chars": 3840,
+    "target_body_tail_chars": 3840,
+    "example_max_chars": 2048
+  },
+  "seeds": {
+    "fixed_examples": 42,
+    "pilot": 43,
+    "eval_subset": 7
+  },
+  "eval_subset_per_cell": 20,
+  "pilot_per_cell": 2,
+  "demo_size": 5,
+  "retrieval": {
+    "same_repository_only": true,
+    "k": 3,
+    "tfidf": {"ngram_range": [1, 2], "min_df": 2, "max_df": 0.9, "sublinear_tf": true, "max_features": 100000}
+  }
+}

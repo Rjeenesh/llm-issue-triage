@@ -1,0 +1,20 @@
+{
+  "_comment": "LLM settings for every request. Non-secret. The API key is read from .env (DEEPSEEK_API_KEY). DEEPSEEK_MODEL / DEEPSEEK_BASE_URL in .env override the values below.",
+  "provider": "deepseek",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-chat",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 64,
+  "response_format": "json_object",
+  "request_timeout_s": 60,
+  "max_retries": 2,
+  "backoff_s": [2, 4],
+  "pricing_usd_per_million_tokens": {
+    "_comment": "Used only to estimate cost from reported token usage. Check https://api-docs.deepseek.com/quick_start/pricing and update before reporting cost.",
+    "rate_date": "2026-11-18",
+    "input_cache_hit": 0.028,
+    "input_cache_miss": 0.28,
+    "output": 0.42
+  }
+}
