@@ -1,0 +1,51 @@
+# Strategy: A zero-shot
+# Raw message content returned by the model (before any processing):
+{"label": "bug"}
+
+# Processed by the response validator:
+#   status = valid
+#   label  = bug
+#   detail = ok
+
+# Complete raw API response (JSON):
+{
+  "id": "a4e54e56-73dd-4ab0-9887-57afe80a73cf",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "{\"label\": \"bug\"}",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795048997,
+  "model": "deepseek-flash",
+  "object": "chat.completion",
+  "metadata": null,
+  "moderation": null,
+  "service_tier": null,
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "usage": {
+    "completion_tokens": 6,
+    "prompt_tokens": 278,
+    "total_tokens": 284,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 0,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 278
+  }
+}

@@ -1,0 +1,5 @@
+rq,comparison,a,b,macro_f1_diff_pp,macro_f1_ci_low_pp,macro_f1_ci_high_pp,accuracy_diff_pp,accuracy_ci_low_pp,accuracy_ci_high_pp,mcnemar_trial,n_pairs,a_only_correct,b_only_correct,p_value,discordant_odds_ratio_a_vs_b,p_holm,significant_holm_0.05,ci_excludes_zero
+RQ2 (primary),retrieved_balanced - fixed_3shot,retrieved_balanced,fixed_3shot,3.3053648614289166,0.0,7.025235723580048,3.3333333333333437,0.0,6.666666666666677,1,30,1,0,1.0,3.0,1.0,False,False
+RQ2,retrieved_balanced - zero_shot,retrieved_balanced,zero_shot,9.376688174131543,-1.909075448629203,21.41192141192141,6.666666666666677,-3.3333333333333437,16.749999999999552,1,30,4,2,0.6875,1.8,1.0,False,False
+RQ2,fixed_3shot - zero_shot,fixed_3shot,zero_shot,6.071323312702626,-4.894179894179906,17.59259259259258,3.3333333333333326,-6.666666666666665,13.333333333333341,1,30,3,2,1.0,1.4,1.0,False,False
+RQ2,retrieved_topk - retrieved_balanced,retrieved_topk,retrieved_balanced,3.003336184114236,-3.8372062620901497,9.811969019399381,3.3333333333333326,-3.3333333333333437,10.000000000000009,1,30,2,1,1.0,1.6667,1.0,False,False

@@ -1,0 +1,24 @@
+[19:43:16] === Single-issue run: examples\input\sample_issue.json ===
+[19:43:16] Input validator: issue 'test-1128' repo=bitcoin/bitcoin title=62 chars, body=344 chars, flags=none
+[19:43:17] Example retriever: index over 1496 training issues
+[19:43:18] --- Strategy A zero-shot ---
+[19:43:18] test-1128 [zero_shot] sending request to deepseek-chat (2 messages)
+[19:43:19] test-1128 [zero_shot] response received in 1.51s: '{"label": "bug"}' (prompt 278 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:19] test-1128 [zero_shot] validation: VALID -> label=bug
+[19:43:19] --- Strategy B fixed 3-shot ---
+[19:43:19] test-1128 [fixed_3shot] examples: train-1108(bug), train-0977(feature), train-1068(question)
+[19:43:19] test-1128 [fixed_3shot] sending request to deepseek-chat (8 messages)
+[19:43:20] test-1128 [fixed_3shot] response received in 0.75s: '{"label": "bug"}' (prompt 1219 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:20] test-1128 [fixed_3shot] validation: VALID -> label=bug
+[19:43:20] --- Strategy C retrieved 3-shot (one per class) ---
+[19:43:20] test-1128 [retrieved_balanced] examples: train-1141(bug, sim=0.458), train-0912(feature, sim=0.115), train-1028(question, sim=0.049)
+[19:43:20] test-1128 [retrieved_balanced] sending request to deepseek-chat (8 messages)
+[19:43:21] test-1128 [retrieved_balanced] response received in 1.35s: '{"label": "bug"}' (prompt 1064 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:21] test-1128 [retrieved_balanced] validation: VALID -> label=bug
+[19:43:21] --- Strategy D retrieved top-3 ---
+[19:43:21] test-1128 [retrieved_topk] examples: train-1124(bug, sim=0.409), train-1149(bug, sim=0.443), train-1141(bug, sim=0.458)
+[19:43:21] test-1128 [retrieved_topk] sending request to deepseek-chat (8 messages)
+[19:43:22] test-1128 [retrieved_topk] response received in 0.97s: '{"label": "bug"}' (prompt 471 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:22] test-1128 [retrieved_topk] validation: VALID -> label=bug
+[19:43:22] Final recommendation: bug (C retrieved 3-shot (one per class)); per strategy: {'zero_shot': 'bug', 'fixed_3shot': 'bug', 'retrieved_balanced': 'bug', 'retrieved_topk': 'bug'}
+[19:43:22] Trace written to outputs\run_20261118_194316

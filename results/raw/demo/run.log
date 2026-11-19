@@ -1,0 +1,82 @@
+[19:43:27] === Experiment 'demo' started (config\experiment_demo.json) ===
+[19:43:27] Loaded 5 subjects from experiments/demo_ids.csv
+[19:43:28] Retrieval index built over 1496 training issues (33424 TF-IDF features)
+[19:43:29] Model: deepseek-chat via deepseek; params {'model': 'deepseek-chat', 'temperature': 0.0, 'top_p': 1.0, 'max_tokens': 64, 'n': 1, 'stream': False, 'response_format': {'type': 'json_object'}}
+[19:43:29] Scheduled 20 logical runs; 0 already recorded; 20 to run
+[19:43:29] test-0105 [retrieved_topk, trial 1] examples: train-0115(feature, sim=0.132), train-0054(bug, sim=0.133), train-0112(feature, sim=0.138)
+[19:43:29] test-0105 [retrieved_topk, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:31] test-0105 [retrieved_topk, trial 1] response received in 1.35s: '{"label": "feature"}' (prompt 1597 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:31] test-0105 [retrieved_topk, trial 1] validation: VALID -> label=feature
+[19:43:31] test-0105 [fixed_3shot, trial 1] examples: train-0043(bug), train-0140(feature), train-0288(question)
+[19:43:31] test-0105 [fixed_3shot, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:32] test-0105 [fixed_3shot, trial 1] response received in 0.92s: '{"label": "feature"}' (prompt 1559 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:32] test-0105 [fixed_3shot, trial 1] validation: VALID -> label=feature
+[19:43:32] test-0105 [zero_shot, trial 1] sending request to deepseek-chat (2 messages)
+[19:43:33] test-0105 [zero_shot, trial 1] response received in 0.82s: '{"label": "feature"}' (prompt 380 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:33] test-0105 [zero_shot, trial 1] validation: VALID -> label=feature
+[19:43:33] test-0105 [retrieved_balanced, trial 1] examples: train-0054(bug, sim=0.133), train-0112(feature, sim=0.138), train-0289(question, sim=0.109)
+[19:43:33] test-0105 [retrieved_balanced, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:33] test-0105 [retrieved_balanced, trial 1] response received in 0.74s: '{"label": "feature"}' (prompt 1432 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:33] test-0105 [retrieved_balanced, trial 1] validation: VALID -> label=feature
+[19:43:33] test-1101 [fixed_3shot, trial 1] examples: train-1108(bug), train-0977(feature), train-1068(question)
+[19:43:33] test-1101 [fixed_3shot, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:34] test-1101 [fixed_3shot, trial 1] response received in 0.91s: '{"label": "bug"}' (prompt 1176 tok, cached 896, completion 6 tok, finish=stop)
+[19:43:34] test-1101 [fixed_3shot, trial 1] validation: VALID -> label=bug
+[19:43:34] test-1101 [retrieved_topk, trial 1] examples: train-0970(feature, sim=0.266), train-0989(feature, sim=0.269), train-0966(feature, sim=0.383)
+[19:43:34] test-1101 [retrieved_topk, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:35] test-1101 [retrieved_topk, trial 1] response received in 0.86s: '{"label": "bug"}' (prompt 444 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:35] test-1101 [retrieved_topk, trial 1] validation: VALID -> label=bug
+[19:43:35] test-1101 [retrieved_balanced, trial 1] examples: train-1157(bug, sim=0.247), train-0966(feature, sim=0.383), train-1072(question, sim=0.197)
+[19:43:35] test-1101 [retrieved_balanced, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:36] test-1101 [retrieved_balanced, trial 1] response received in 0.95s: '{"label": "bug"}' (prompt 492 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:36] test-1101 [retrieved_balanced, trial 1] validation: VALID -> label=bug
+[19:43:36] test-1101 [zero_shot, trial 1] sending request to deepseek-chat (2 messages)
+[19:43:37] test-1101 [zero_shot, trial 1] response received in 1.10s: '{"label": "bug"}' (prompt 235 tok, cached 0, completion 6 tok, finish=stop)
+[19:43:37] test-1101 [zero_shot, trial 1] validation: VALID -> label=bug
+[19:43:37] test-1201 [retrieved_balanced, trial 1] examples: train-1275(bug, sim=0.506), train-1460(feature, sim=0.368), train-1323(question, sim=0.438)
+[19:43:37] test-1201 [retrieved_balanced, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:38] test-1201 [retrieved_balanced, trial 1] response received in 1.16s: '{"label": "bug"}' (prompt 1165 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:38] test-1201 [retrieved_balanced, trial 1] validation: VALID -> label=bug
+[19:43:38] test-1201 [zero_shot, trial 1] sending request to deepseek-chat (2 messages)
+[19:43:39] test-1201 [zero_shot, trial 1] response received in 1.00s: '{"label": "bug"}' (prompt 442 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:39] test-1201 [zero_shot, trial 1] validation: VALID -> label=bug
+[19:43:39] test-1201 [retrieved_topk, trial 1] examples: train-1323(question, sim=0.438), train-1248(bug, sim=0.447), train-1275(bug, sim=0.506)
+[19:43:39] test-1201 [retrieved_topk, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:40] test-1201 [retrieved_topk, trial 1] response received in 0.99s: '{"label": "bug"}' (prompt 1240 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:40] test-1201 [retrieved_topk, trial 1] validation: VALID -> label=bug
+[19:43:40] test-1201 [fixed_3shot, trial 1] examples: train-1208(bug), train-1452(feature), train-1393(question)
+[19:43:40] test-1201 [fixed_3shot, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:41] test-1201 [fixed_3shot, trial 1] response received in 1.02s: '{"label": "bug"}' (prompt 1394 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:41] test-1201 [fixed_3shot, trial 1] validation: VALID -> label=bug
+[19:43:41] test-0408 [fixed_3shot, trial 1] examples: train-0579(bug), train-0478(feature), train-0375(question)
+[19:43:41] test-0408 [fixed_3shot, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:42] test-0408 [fixed_3shot, trial 1] response received in 0.81s: '{"label": "feature"}' (prompt 1623 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:42] test-0408 [fixed_3shot, trial 1] validation: VALID -> label=feature
+[19:43:42] test-0408 [retrieved_balanced, trial 1] examples: train-0593(bug, sim=0.303), train-0459(feature, sim=0.293), train-0370(question, sim=0.283)
+[19:43:42] test-0408 [retrieved_balanced, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:44] test-0408 [retrieved_balanced, trial 1] response received in 1.31s: '{"label": "bug"}' (prompt 2123 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:44] test-0408 [retrieved_balanced, trial 1] validation: VALID -> label=bug
+[19:43:44] test-0408 [retrieved_topk, trial 1] examples: train-0401(feature, sim=0.285), train-0459(feature, sim=0.293), train-0593(bug, sim=0.303)
+[19:43:44] test-0408 [retrieved_topk, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:44] test-0408 [retrieved_topk, trial 1] response received in 0.77s: '{"label": "feature"}' (prompt 2001 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:44] test-0408 [retrieved_topk, trial 1] validation: VALID -> label=feature
+[19:43:44] test-0408 [zero_shot, trial 1] sending request to deepseek-chat (2 messages)
+[19:43:45] test-0408 [zero_shot, trial 1] response received in 0.97s: '{"label": "bug"}' (prompt 755 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:45] test-0408 [zero_shot, trial 1] validation: VALID -> label=bug
+[19:43:45] test-0805 [zero_shot, trial 1] sending request to deepseek-chat (2 messages)
+[19:43:46] test-0805 [zero_shot, trial 1] response received in 1.08s: '{"label": "question"}' (prompt 557 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:46] test-0805 [zero_shot, trial 1] validation: VALID -> label=question
+[19:43:46] test-0805 [retrieved_balanced, trial 1] examples: train-0610(bug, sim=0.095), train-0786(feature, sim=0.088), train-0893(question, sim=0.095)
+[19:43:46] test-0805 [retrieved_balanced, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:48] test-0805 [retrieved_balanced, trial 1] response received in 1.14s: '{"label": "question"}' (prompt 1648 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:48] test-0805 [retrieved_balanced, trial 1] validation: VALID -> label=question
+[19:43:48] test-0805 [retrieved_topk, trial 1] examples: train-0786(feature, sim=0.088), train-0610(bug, sim=0.095), train-0893(question, sim=0.095)
+[19:43:48] test-0805 [retrieved_topk, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:49] test-0805 [retrieved_topk, trial 1] response received in 1.00s: '{"label": "question"}' (prompt 1648 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:49] test-0805 [retrieved_topk, trial 1] validation: VALID -> label=question
+[19:43:49] test-0805 [fixed_3shot, trial 1] examples: train-0609(bug), train-0770(feature), train-0821(question)
+[19:43:49] test-0805 [fixed_3shot, trial 1] sending request to deepseek-chat (8 messages)
+[19:43:49] test-0805 [fixed_3shot, trial 1] response received in 0.69s: '{"label": "question"}' (prompt 1167 tok, cached 128, completion 6 tok, finish=stop)
+[19:43:49] test-0805 [fixed_3shot, trial 1] validation: VALID -> label=question
+[19:43:49] Progress 20/20 - {'valid': 20} - 20s elapsed
+[19:43:49] === Experiment 'demo' finished: {'valid': 20} in 20s. Raw results in C:\Users\jeene\Downloads\LLM_Issue_Triage_D3_code_v1\results\raw\demo ===

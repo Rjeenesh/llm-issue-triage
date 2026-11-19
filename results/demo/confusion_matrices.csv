@@ -1,0 +1,16 @@
+method,reference,pred_bug,pred_feature,pred_question,pred_invalid
+zero_shot,bug,2.0,0.0,0.0,0.0
+zero_shot,feature,1.0,1.0,0.0,0.0
+zero_shot,question,0.0,0.0,1.0,0.0
+fixed_3shot,bug,2.0,0.0,0.0,0.0
+fixed_3shot,feature,0.0,2.0,0.0,0.0
+fixed_3shot,question,0.0,0.0,1.0,0.0
+retrieved_balanced,bug,2.0,0.0,0.0,0.0
+retrieved_balanced,feature,1.0,1.0,0.0,0.0
+retrieved_balanced,question,0.0,0.0,1.0,0.0
+retrieved_topk,bug,2.0,0.0,0.0,0.0
+retrieved_topk,feature,0.0,2.0,0.0,0.0
+retrieved_topk,question,0.0,0.0,1.0,0.0
+tfidf_lr_pooled,bug,2.0,0.0,0.0,0.0
+tfidf_lr_pooled,feature,0.0,2.0,0.0,0.0
+tfidf_lr_pooled,question,0.0,0.0,1.0,0.0

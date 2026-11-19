@@ -1,0 +1,58 @@
+{
+  "input_file": "examples/input/sample_issue.json",
+  "issue_id": "test-1128",
+  "repo": "bitcoin/bitcoin",
+  "title": "Intermittent failure in validation_chainstatemanager unit test",
+  "model": "deepseek-chat",
+  "provider": "deepseek",
+  "recommended_label": "bug",
+  "recommended_by": "C retrieved 3-shot (one per class)",
+  "strategies": {
+    "zero_shot": {
+      "status": "valid",
+      "label": "bug",
+      "examples": [],
+      "prompt_tokens": 278,
+      "completion_tokens": 6,
+      "latency_s": 1.508
+    },
+    "fixed_3shot": {
+      "status": "valid",
+      "label": "bug",
+      "examples": [
+        "train-1108",
+        "train-0977",
+        "train-1068"
+      ],
+      "prompt_tokens": 1219,
+      "completion_tokens": 6,
+      "latency_s": 0.747
+    },
+    "retrieved_balanced": {
+      "status": "valid",
+      "label": "bug",
+      "examples": [
+        "train-1141",
+        "train-0912",
+        "train-1028"
+      ],
+      "prompt_tokens": 1064,
+      "completion_tokens": 6,
+      "latency_s": 1.347
+    },
+    "retrieved_topk": {
+      "status": "valid",
+      "label": "bug",
+      "examples": [
+        "train-1124",
+        "train-1149",
+        "train-1141"
+      ],
+      "prompt_tokens": 471,
+      "completion_tokens": 6,
+      "latency_s": 0.966
+    }
+  },
+  "all_strategies_agree": true,
+  "note": "Recommendation for human review; a maintainer makes the final triage decision."
+}

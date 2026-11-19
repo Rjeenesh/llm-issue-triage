@@ -1,0 +1,76 @@
+{
+  "from": "B Example retriever",
+  "to": "C Prompt builder",
+  "examples_by_strategy": {
+    "zero_shot": [],
+    "fixed_3shot": [
+      {
+        "issue_id": "train-1108",
+        "repo": "bitcoin/bitcoin",
+        "label": "bug",
+        "similarity": null,
+        "title": "Use of a wallet shouldn't be blocked in prune mode (\"wallet loading failed... beyond pruned data\")"
+      },
+      {
+        "issue_id": "train-0977",
+        "repo": "bitcoin/bitcoin",
+        "label": "feature",
+        "similarity": null,
+        "title": "Please split the `-msghand` thread into multiple threads."
+      },
+      {
+        "issue_id": "train-1068",
+        "repo": "bitcoin/bitcoin",
+        "label": "question",
+        "similarity": null,
+        "title": "Q: cs_main protection for referencing m_blockman/g_chainman?"
+      }
+    ],
+    "retrieved_balanced": [
+      {
+        "issue_id": "train-1141",
+        "repo": "bitcoin/bitcoin",
+        "label": "bug",
+        "similarity": 0.4582,
+        "title": "test: Intermittent failure in `feature_index_prune.py`"
+      },
+      {
+        "issue_id": "train-0912",
+        "repo": "bitcoin/bitcoin",
+        "label": "feature",
+        "similarity": 0.1147,
+        "title": "Feature request: alert PR author in case of CI failure"
+      },
+      {
+        "issue_id": "train-1028",
+        "repo": "bitcoin/bitcoin",
+        "label": "question",
+        "similarity": 0.049,
+        "title": "Sync slow"
+      }
+    ],
+    "retrieved_topk": [
+      {
+        "issue_id": "train-1124",
+        "repo": "bitcoin/bitcoin",
+        "label": "bug",
+        "similarity": 0.4088,
+        "title": "Intermittent failure in `tool_wallet.py`"
+      },
+      {
+        "issue_id": "train-1149",
+        "repo": "bitcoin/bitcoin",
+        "label": "bug",
+        "similarity": 0.4434,
+        "title": "test: failure in wallet_resendwallettransactions.py"
+      },
+      {
+        "issue_id": "train-1141",
+        "repo": "bitcoin/bitcoin",
+        "label": "bug",
+        "similarity": 0.4582,
+        "title": "test: Intermittent failure in `feature_index_prune.py`"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "sessions": [
+    {
+      "started_utc": "2026-11-19T00:53:53.919044+00:00",
+      "to_run": 3600
+    }
+  ],
+  "run_name": "full",
+  "config": {
+    "_comment": "Main experiment used in the final report: 300 stratified test issues x 4 strategies x 3 trials = 3,600 requests. Resumable.",
+    "run_name": "full",
+    "subject_set": "eval_subset",
+    "strategies": [
+      "zero_shot",
+      "fixed_3shot",
+      "retrieved_balanced",
+      "retrieved_topk"
+    ],
+    "trial_seeds": [
+      101,
+      102,
+      103
+    ],
+    "workers": 1,
+    "fresh": false
+  },
+  "provider": "deepseek",
+  "model_requested": "deepseek-chat",
+  "params": {
+    "model": "deepseek-chat",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_tokens": 64,
+    "n": 1,
+    "stream": false,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "system_prompt_sha256": "e04bd4c878c5226d1b6b111f83a8273855fb7f30297f6ffeabb633e5463b4dbf",
+  "fixed_examples_sha256": "3115a9ebffc081f25ba5e11edc248da3aa7c5a0d073e511e1e5ededb95dbb810",
+  "subjects_file_sha256": "1d3456325becc222e7831fd5cf7a64f5e09f0f9703c777262b9925066057dc1b",
+  "scheduled_logical_runs": 3600,
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "openai": "3.55.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "jsonschema": "4.26.0",
+    "python-dotenv": "1.2.4"
+  }
+}

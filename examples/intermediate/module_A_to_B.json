@@ -1,0 +1,20 @@
+{
+  "from": "A Input validator",
+  "to": "B Example retriever / C Prompt builder",
+  "issue_record": {
+    "issue_id": "test-1128",
+    "repo": "bitcoin/bitcoin",
+    "title": "Intermittent failure in validation_chainstatemanager unit test",
+    "body": "https://cirrus-ci.com/task/4951273196224512?logs=ci#L3217\n\n`test_bitcoin: ./chain.h:266: uint256 CBlockIndex::GetBlockHash() const: Assertion phashBlock != nullptr failed.`\n\nObserved in #26584, but I don't see how this crash (which looks related to AssumeUTXO loading of a chainstate) could be related to the changes from that PR. \nFYI @jamesob",
+    "text_key": "364aad8c50489a45b66ff75abf66a664b8bb26cb56f4967c01e81946617de1b3",
+    "split": "input",
+    "row": 0,
+    "flags": []
+  },
+  "prepared_target": {
+    "title": "Intermittent failure in validation_chainstatemanager unit test",
+    "body": "https://cirrus-ci.com/task/4951273196224512?logs=ci#L3217\n\n`test_bitcoin: ./chain.h:266: uint256 CBlockIndex::GetBlockHash() const: Assertion phashBlock != nullptr failed.`\n\nObserved in #26584, but I don't see how this crash (which looks related to AssumeUTXO loading of a chainstate) could be related to the changes from that PR. \nFYI @jamesob",
+    "flags": []
+  },
+  "note": "No reference label exists in this record; the model never receives one."
+}

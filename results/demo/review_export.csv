@@ -1,0 +1,6 @@
+issue_id,repo,title,reference,label_zero_shot_trial1,label_fixed_3shot_trial1,label_retrieved_balanced_trial1,label_retrieved_topk_trial1,label_tfidf_lr_pooled,human_label,human_note
+test-1101,bitcoin/bitcoin,rpc: remove one more quote from non-string oneline description,bug,bug,bug,bug,bug,bug,,
+test-0105,facebook/react,Improve UX of finding full `key` value,feature,feature,feature,feature,feature,feature,,
+test-0805,microsoft/vscode,Sponsored issue: Support Request - Infinite Scrolling Web App,question,question,question,question,question,question,,
+test-1201,opencv/opencv,ci: tests on Ubuntu2004-x64 are automatically cancelled for some reasons after the Ubuntu2004-x64-OpenVINO is added,bug,bug,bug,bug,bug,bug,,
+test-0408,tensorflow/tensorflow,FlexCombinedNonMaxSuppression unavailable in flex shared library,feature,bug,feature,bug,feature,feature,,

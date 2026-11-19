@@ -1,0 +1,38 @@
+{
+  "from": "E Response validator",
+  "to": "F Output exporter",
+  "validations": {
+    "zero_shot": {
+      "status": "valid",
+      "label": "bug",
+      "detail": "ok",
+      "parsed": {
+        "label": "bug"
+      }
+    },
+    "fixed_3shot": {
+      "status": "valid",
+      "label": "bug",
+      "detail": "ok",
+      "parsed": {
+        "label": "bug"
+      }
+    },
+    "retrieved_balanced": {
+      "status": "valid",
+      "label": "bug",
+      "detail": "ok",
+      "parsed": {
+        "label": "bug"
+      }
+    },
+    "retrieved_topk": {
+      "status": "valid",
+      "label": "bug",
+      "detail": "ok",
+      "parsed": {
+        "label": "bug"
+      }
+    }
+  }
+}

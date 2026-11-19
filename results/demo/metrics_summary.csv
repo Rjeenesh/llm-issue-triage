@@ -1,0 +1,9 @@
+strategy,trials,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,bug_precision_mean,bug_precision_std,bug_recall_mean,bug_recall_std,bug_f1_mean,bug_f1_std,feature_precision_mean,feature_precision_std,feature_recall_mean,feature_recall_std,feature_f1_mean,feature_f1_std,question_precision_mean,question_precision_std,question_recall_mean,question_recall_std,question_f1_mean,question_f1_std,valid_output_rate_mean,valid_output_rate_std,end_to_end_success_mean,end_to_end_success_std
+zero_shot,1,0.8,,0.8222222222222223,,0.6666666666666666,,1.0,,0.8,,1.0,,0.5,,0.6666666666666666,,1.0,,1.0,,1.0,,1.0,,0.8,
+fixed_3shot,1,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,
+retrieved_balanced,1,0.8,,0.8222222222222223,,0.6666666666666666,,1.0,,0.8,,1.0,,0.5,,0.6666666666666666,,1.0,,1.0,,1.0,,1.0,,0.8,
+retrieved_topk,1,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,
+tfidf_lr_pooled,1,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,,1.0,
+tfidf_lr_per_repo,1,0.6,,0.4444444444444444,,1.0,,0.5,,0.6666666666666666,,0.5,,1.0,,0.6666666666666666,,0.0,,0.0,,0.0,,1.0,,0.6,
+knn3_vote,1,0.8,,0.8222222222222223,,1.0,,0.5,,0.6666666666666666,,0.6666666666666666,,1.0,,0.8,,1.0,,1.0,,1.0,,1.0,,0.8,
+constant_bug,1,0.4,,0.1904761904761905,,0.4,,1.0,,0.5714285714285715,,0.0,,0.0,,0.0,,0.0,,0.0,,0.0,,1.0,,0.4,

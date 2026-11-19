@@ -1,0 +1,9 @@
+rq,comparison,a,b,macro_f1_diff_pp,macro_f1_ci_low_pp,macro_f1_ci_high_pp,accuracy_diff_pp,accuracy_ci_low_pp,accuracy_ci_high_pp,mcnemar_trial,n_pairs,a_only_correct,b_only_correct,p_value,discordant_odds_ratio_a_vs_b,p_holm,significant_holm_0.05,ci_excludes_zero
+RQ2 (primary),retrieved_balanced - fixed_3shot,retrieved_balanced,fixed_3shot,-17.77777777777777,-17.77777777777777,-17.77777777777777,-19.999999999999996,-19.999999999999996,-19.999999999999996,1,5,0,1,1.0,0.3333,1.0,False,True
+RQ2,retrieved_balanced - zero_shot,retrieved_balanced,zero_shot,0.0,0.0,0.0,0.0,0.0,0.0,1,5,0,0,1.0,1.0,1.0,False,False
+RQ2,fixed_3shot - zero_shot,fixed_3shot,zero_shot,17.77777777777777,17.77777777777777,17.77777777777777,19.999999999999996,19.999999999999996,19.999999999999996,1,5,1,0,1.0,3.0,1.0,False,True
+RQ2,retrieved_topk - retrieved_balanced,retrieved_topk,retrieved_balanced,17.77777777777777,17.77777777777777,17.77777777777777,19.999999999999996,19.999999999999996,19.999999999999996,1,5,1,0,1.0,3.0,1.0,False,True
+RQ1,zero_shot - tfidf_lr_pooled,zero_shot,tfidf_lr_pooled,-17.77777777777777,-17.77777777777777,-17.77777777777777,-19.999999999999996,-19.999999999999996,-19.999999999999996,1,5,0,1,1.0,0.3333,1.0,False,True
+RQ1,fixed_3shot - tfidf_lr_pooled,fixed_3shot,tfidf_lr_pooled,0.0,0.0,0.0,0.0,0.0,0.0,1,5,0,0,1.0,1.0,1.0,False,False
+RQ1,retrieved_balanced - tfidf_lr_pooled,retrieved_balanced,tfidf_lr_pooled,-17.77777777777777,-17.77777777777777,-17.77777777777777,-19.999999999999996,-19.999999999999996,-19.999999999999996,1,5,0,1,1.0,0.3333,1.0,False,True
+RQ1,retrieved_topk - tfidf_lr_pooled,retrieved_topk,tfidf_lr_pooled,0.0,0.0,0.0,0.0,0.0,0.0,1,5,0,0,1.0,1.0,1.0,False,False

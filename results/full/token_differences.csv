@@ -1,0 +1,5 @@
+comparison,mean_prompt_token_diff,ci_low,ci_high
+retrieved_balanced - fixed_3shot,190.78,142.89458333333334,239.72066666666666
+retrieved_balanced - zero_shot,1100.78,1052.8945833333335,1149.7206666666666
+fixed_3shot - zero_shot,910.0,910.0,910.0
+retrieved_topk - retrieved_balanced,-59.99,-95.94533333333332,-25.931250000000013

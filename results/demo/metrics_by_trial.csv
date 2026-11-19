@@ -1,0 +1,5 @@
+strategy,trial,scheduled,completed,valid,invalid_output,empty_output,incomplete_output,infrastructure_failure,request_error,not_run,common_set_n,valid_output_rate,end_to_end_success,n,accuracy,macro_f1,bug_precision,bug_recall,bug_f1,feature_precision,feature_recall,feature_f1,question_precision,question_recall,question_f1
+zero_shot,1,5,5,5,0,0,0,0,0,0,5,1.0,0.8,5.0,0.8,0.8222222222222223,0.6666666666666666,1.0,0.8,1.0,0.5,0.6666666666666666,1.0,1.0,1.0
+fixed_3shot,1,5,5,5,0,0,0,0,0,0,5,1.0,1.0,5.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+retrieved_balanced,1,5,5,5,0,0,0,0,0,0,5,1.0,0.8,5.0,0.8,0.8222222222222223,0.6666666666666666,1.0,0.8,1.0,0.5,0.6666666666666666,1.0,1.0,1.0
+retrieved_topk,1,5,5,5,0,0,0,0,0,0,5,1.0,1.0,5.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0

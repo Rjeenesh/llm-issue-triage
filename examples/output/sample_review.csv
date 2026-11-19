@@ -1,0 +1,2 @@
+issue_id,repo,title,recommended_label,label_zero_shot,label_fixed_3shot,label_retrieved_balanced,label_retrieved_topk,human_label,human_note
+test-1128,bitcoin/bitcoin,Intermittent failure in validation_chainstatemanager unit test,bug,bug,bug,bug,bug,,
