@@ -1,0 +1,31 @@
+issue_id,repo,reference,predicted_C_majority,category,title,note
+test-0100,facebook/react,bug,feature,ambiguous_intent,"[DevTools] Support providing the number of components above selected or ""depth""",Titled 'Support providing ... depth' (a capability request) but labelled bug
+test-0602,microsoft/vscode,bug,question,missing_context,Verify fix/revision to Code Actions on Save,Test-plan item verifying a fix in other issues/PRs; intent depends on linked items
+test-1264,opencv/opencv,bug,feature,missing_context,Change Scalar assignment in Python from single value,Pull-request description; label belongs to the linked issue
+test-1281,opencv/opencv,bug,feature,missing_context,Update matchTemplate with mask docstring,Pull-request description (docstring update); label belongs to the linked issue
+test-0122,facebook/react,feature,question,ambiguous_intent,eslint-react-hooks: should we enforce to use React.useMemo if there is no state hooks?,Phrased as a question ('should we enforce...?') that proposes a lint rule; labelled feature
+test-0148,facebook/react,feature,question,ambiguous_intent,Uncaught Error: Unexpected object passed to ReactTestInstance constructor (tag: 13). This is probably a bug in React.,Error message titled 'probably a bug in React' while asking for unsupported usage; labelled feature
+test-0150,facebook/react,feature,bug,ambiguous_intent,Elements loose focus when moving to or from a portal,"Reporter writes 'Perhaps a bug, but could also be seen as a feature'"
+test-0420,tensorflow/tensorflow,feature,question,template_cue,tf equivalent of numpy.view(),Template field 'Issue Type: Support' contradicts the feature label; model followed the template
+test-0745,microsoft/vscode,feature,bug,ambiguous_intent,Navigating notification a11y view with alt+]/[ should announce where you are in the list,Expected announcement missing (reads as defect) but treated by maintainers as an enhancement
+test-0752,microsoft/vscode,feature,bug,template_cue,[Accessibility] Cannot use Shift+Tab as an input key in terminal,Body starts 'Type: Bug' with repro steps; labelled feature
+test-0787,microsoft/vscode,feature,bug,template_cue,Scrolling at the edges of the reference view editor will scroll the outer editor,Bug-report template with steps to reproduce; labelled feature
+test-0989,bitcoin/bitcoin,feature,question,ambiguous_intent,Rescanning use only 1 core,'How can I add more cores?' (question wording) labelled feature
+test-1408,opencv/opencv,feature,bug,missing_context,Consider half pixel mode in ONNX resize,Pull-request description; label belongs to the linked issue
+test-1476,opencv/opencv,feature,bug,missing_context,"Fix issue 22015, let Clip layer support 1-3 inputs",Pull-request 'Fix issue 22015' labelled feature
+test-0283,facebook/react,question,bug,template_cue,Component.prototype.setState() callback is not receiving any arguments,Reporter selected 'Bug' in the template; maintainers labelled question
+test-0885,microsoft/vscode,question,feature,ambiguous_intent,"chrome like behaviour when closing tabs, this is so frustrating (⚠️)",UX complaint asking for Chrome-like tab behaviour; labelled question
+test-0891,microsoft/vscode,question,bug,template_cue,Bug in update.,Title 'Bug in update.' and bug template; labelled question
+test-1013,bitcoin/bitcoin,question,bug,likely_label_noise,index: ThreadSanitizer: data race on vptr ,ThreadSanitizer data race on master is a defect report; question label looks wrong
+test-1045,bitcoin/bitcoin,question,bug,missing_context,Error while windows build.,Build error; whether it is user error or a defect needs maintainer knowledge
+test-1076,bitcoin/bitcoin,question,bug,missing_context,Balance is 0 after send transaction in testnet v0.19 and blocksonly flag enabled,Unexpected balance after send; support vs defect needs maintainer knowledge
+test-1374,opencv/opencv,question,bug,missing_context,Multiple values appear when binary images are imwrite as JPG,JPEG values change after imwrite (expected lossy behaviour); needs domain knowledge
+test-1375,opencv/opencv,question,bug,missing_context,[ 14%] Built target opencv_cudaarithm make: *** [Makefile:166: all] Error 2  in ubantu20.4  cuda 11.2 cudnn 8.2.1,Build failure in user environment; support vs defect needs maintainer knowledge
+test-1383,opencv/opencv,question,bug,missing_context,cv::dnn::DNN_BACKEND_CUDA is not supporting error.,CUDA backend error in user build; support vs defect needs maintainer knowledge
+test-1400,opencv/opencv,question,bug,missing_context,"bug compiling opencv-4.5.5 on raspios_bullseye64 with ""/usr/ include/c++/10/complex""",Compile error with third-party example; support vs defect needs maintainer knowledge
+test-0124,facebook/react,feature,bug,template_cue,Shallow renderer does not support React.memo,Reporter answered 'bug' in the template; labelled feature
+test-0378,tensorflow/tensorflow,question,bug,template_cue,Distribute training bug while using tf.data,Title 'Distribute training bug'; labelled question
+test-0842,microsoft/vscode,question,bug,missing_context,Something wrong with the terminal encoding,Terminal encoding problem in user setup; support vs defect needs maintainer knowledge
+test-0876,microsoft/vscode,question,bug,model_error,JSDoc @description tag does not respect line breaks unless two spaces are added at the end of the line,Body says 'I have a question about the @description tag' yet the model answered bug
+test-1059,bitcoin/bitcoin,question,bug,likely_label_noise,Fatal LevelDB error: Corruption: block checksum mismatch,LevelDB corruption on a long-running node reads as a defect report; question label is doubtful
+test-1496,opencv/opencv,feature,bug,ambiguous_intent,Task: GCC 12 support,'Task: GCC 12 support' tracking item mixing compile fixes and new support

@@ -238,10 +238,10 @@ def prepare(download: bool = True) -> dict:
         df[inference_cols].to_json(PROCESSED_DIR / f"issues_{name}.jsonl", orient="records",
                                    lines=True, force_ascii=False)
     # label store: separate file, read only by the evaluator and baselines
-    pd.concat([train, test])[["issue_id", "label"]].to_csv(PROCESSED_DIR / "labels.csv", index=False)
+    pd.concat([train, test])[["issue_id", "label"]].to_csv(PROCESSED_DIR / "labels.csv", index=False, lineterminator="\n")
 
     pool = example_pool(train, test)
-    pool[["issue_id", "repo", "row", "text_key"]].to_csv(PROCESSED_DIR / "example_pool.csv", index=False)
+    pool[["issue_id", "repo", "row", "text_key"]].to_csv(PROCESSED_DIR / "example_pool.csv", index=False, lineterminator="\n")
     fixed = select_fixed_examples(pool, cfg["seeds"]["fixed_examples"], cfg["limits"]["example_max_chars"])
     remaining = pool[~pool["issue_id"].isin(fixed["issue_id"])]
     pilot = stratified_sample(remaining, cfg["pilot_per_cell"], cfg["seeds"]["pilot"])
@@ -252,8 +252,8 @@ def prepare(download: bool = True) -> dict:
         {"issue_id": r.issue_id, "repo": r.repo, "label": r.label, "title": r.title, "body": r.body}
         for r in fixed.itertuples()])
     for name, df in (("pilot", pilot), ("eval_subset", eval_subset), ("demo", demo)):
-        df[["issue_id", "repo", "row"]].to_csv(EXPERIMENTS_DIR / f"{name}_ids.csv", index=False)
-    test[["issue_id", "repo", "row"]].to_csv(EXPERIMENTS_DIR / "test_all_ids.csv", index=False)
+        df[["issue_id", "repo", "row"]].to_csv(EXPERIMENTS_DIR / f"{name}_ids.csv", index=False, lineterminator="\n")
+    test[["issue_id", "repo", "row"]].to_csv(EXPERIMENTS_DIR / "test_all_ids.csv", index=False, lineterminator="\n")
 
     report["selections"] = {
         "example_pool_rows": int(len(pool)),

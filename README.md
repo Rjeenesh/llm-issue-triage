@@ -18,7 +18,7 @@ baselines on the NLBSE'24 benchmark and reports metrics, consistency, cost and p
 |---|---|
 | Software engineering activity | Issue triage: issue-type classification (bug / feature / question) |
 | Language | Python 3.12+ (tested with 3.13), Windows batch scripts for all launchers |
-| LLM provider / model | DeepSeek API, non-thinking chat model `deepseek-chat` (OpenAI-compatible Chat Completions); temperature 0, JSON output mode |
+| LLM provider / model | DeepSeek API, alias `deepseek-chat` (non-thinking); every response in the reported run identified itself as `deepseek-flash`. OpenAI-compatible Chat Completions, temperature 0, JSON output mode |
 | Main external tools | `openai` SDK (pointed at DeepSeek), scikit-learn (TF-IDF retrieval and baselines), jsonschema, pandas/NumPy/SciPy, Matplotlib, pytest |
 | Dataset | NLBSE'24 Issue Report Classification, pinned revision `2927bc67`, downloaded and SHA-256-verified by `setup.bat` |
 | Source code | `src/triage/` |
